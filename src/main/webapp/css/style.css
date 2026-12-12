@@ -35,11 +35,29 @@ a:hover { color: var(--teal-dark); }
 .topbar .who { color: #9bb7b2; font-size: .9rem; }
 
 /* buttons (override bootstrap primary) */
-.btn-primary { background: var(--teal); border-color: var(--teal); }
-.btn-primary:hover, .btn-primary:focus { background: var(--teal-dark); border-color: var(--teal-dark); }
-.btn-outline-primary { color: var(--teal); border-color: var(--teal); }
-.btn-outline-primary:hover { background: var(--teal); border-color: var(--teal); }
-
+.btn { font-weight: 500; }
+.btn-primary {
+  --bs-btn-bg: var(--teal);
+  --bs-btn-border-color: var(--teal);
+  --bs-btn-hover-bg: var(--teal-dark);
+  --bs-btn-hover-border-color: var(--teal-dark);
+  --bs-btn-active-bg: var(--teal-dark);
+  --bs-btn-active-border-color: var(--teal-dark);
+  --bs-btn-disabled-bg: var(--teal);
+  --bs-btn-disabled-border-color: var(--teal);
+  --bs-btn-focus-shadow-rgb: 11, 110, 110;
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--teal);
+  --bs-btn-border-color: var(--teal);
+  --bs-btn-hover-bg: var(--teal);
+  --bs-btn-hover-border-color: var(--teal);
+  --bs-btn-active-bg: var(--teal-dark);
+  --bs-btn-active-border-color: var(--teal-dark);
+  --bs-btn-disabled-color: var(--teal);
+  --bs-btn-disabled-border-color: var(--teal);
+  --bs-btn-focus-shadow-rgb: 11, 110, 110;
+}
 /* panels */
 .panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1.5rem; }
 .panel-tight { padding: 0; overflow: hidden; }
