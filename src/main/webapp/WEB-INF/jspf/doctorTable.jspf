@@ -1,0 +1,43 @@
+<c:choose>
+  <c:when test="${empty rows}">
+    <p class="muted m-0 p-4">${emptyText}</p>
+  </c:when>
+  <c:otherwise>
+    <div class="table-responsive">
+      <table class="table table-clean align-middle">
+        <thead>
+          <tr>
+            <th>Date</th><th>Time</th><th>Patient</th><th>Age / Gender</th><th>Phone</th><th>Reason</th><th>Status</th>
+            <c:if test="${showActions}"><th>Update</th></c:if>
+          </tr>
+        </thead>
+        <tbody>
+          <c:forEach var="a" items="${rows}">
+            <tr>
+              <td>${a.date}</td>
+              <td>${a.timeSlot}</td>
+              <td><c:out value="${a.patientName}"/></td>
+              <td>${a.patientAge} / <c:out value="${a.patientGender}"/></td>
+              <td><c:out value="${a.patientPhone}"/></td>
+              <td><c:out value="${empty a.reason ? '-' : a.reason}"/></td>
+              <td><span class="pill pill-${a.status.toLowerCase()}">${a.status}</span></td>
+              <c:if test="${showActions}">
+                <td>
+                  <c:if test="${a.status == 'BOOKED'}">
+                    <form method="post" action="${ctx}/doctor/dashboard" class="d-flex gap-1 m-0">
+                      <input type="hidden" name="action" value="status">
+                      <input type="hidden" name="id" value="${a.id}">
+                      <button name="status" value="COMPLETED" class="btn btn-sm btn-primary">Complete</button>
+                      <button name="status" value="CANCELLED" class="btn btn-sm btn-outline-danger"
+                              onclick="return confirm('Cancel this appointment?')">Cancel</button>
+                    </form>
+                  </c:if>
+                </td>
+              </c:if>
+            </tr>
+          </c:forEach>
+        </tbody>
+      </table>
+    </div>
+  </c:otherwise>
+</c:choose>
